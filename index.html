@@ -355,7 +355,7 @@ h3 { font-size: 1.7rem; letter-spacing: 0.03em; }
 
 .hero-titre { margin-top: 2.5rem; }
 .hero-titre .surtitre { letter-spacing: .55em; }
-.hero-titre h1 { font-size: clamp(4.2rem, 19vw, 10.5rem); line-height: .9; }
+.hero-titre h1 { font-size: clamp(3rem, 13vw, 6.5rem); line-height: .9; }
 .hero-titre .lead { margin: 1.1rem auto 2rem; max-width: 620px; font-weight: 600; color: var(--blanc); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 
@@ -411,11 +411,16 @@ h3 { font-size: 1.7rem; letter-spacing: 0.03em; }
   margin: 0;
 }
 
-.photo-cadre { position: relative; max-width: 460px; margin-inline: auto; }
+.photo-cadre { position: relative; max-width: 360px; margin-inline: auto; }
 .photo-cadre img {
   position: relative; z-index: 1;
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
   border: 1px solid var(--bordure);
+}
+@media (min-width: 900px) {
+  .split:has(.photo-cadre) { align-items: stretch; }
+  .photo-cadre { max-width: none; height: 100%; }
+  .photo-cadre img { height: 100%; aspect-ratio: auto; }
 }
 .photo-cadre::after {
   content: ""; position: absolute; inset: 18px -18px -18px 18px;
