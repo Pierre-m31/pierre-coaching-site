@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Pierre Coaching | Corps &amp; Mental</title>
+  <meta name="description" content="Contacte Pierre, coach sportif et préparateur mental : formulaire, Instagram ou téléphone. On commence quand ?">
+  <link rel="icon" href="images/logo-pierre-coaching.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Bebas+Neue&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="Pierre Coaching – Accueil">
+      <span class="logo-badge" aria-hidden="true"></span>
+      <span class="logo-texte"><span class="logo-nom">Pierre Coaching</span><span class="logo-sous">Corps &amp; Mental</span></span>
+    </a>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <nav class="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="coaching.html">Coaching</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="tel:+33600000000" aria-label="M'appeler"><svg class="ico"><use href="#i-phone"/></svg></a>
+      <a class="icon-link" href="https://www.instagram.com/A-COMPLETER/" target="_blank" rel="noopener" aria-label="M'écrire sur Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+      <a class="btn btn-sm header-cta" href="contact.html">Contacte-moi</a>
+      <label for="menu-toggle" class="burger" aria-label="Ouvrir le menu"><span></span></label>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="surtitre">Contact</p>
+      <h1>On commence <span class="vert">quand ?</span></h1>
+      <p class="lead">Ton corps a des limites. Ton mental les repousse. Écris-moi, appelle-moi ou envoie-moi un message sur Instagram : la première étape, c'est maintenant.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+
+      <!-- ========== FORMULAIRE ========== -->
+      <div>
+        <p class="surtitre">Le formulaire</p>
+        <h2>Parle-moi <span class="vert">de toi</span></h2>
+        <p class="lead">Quelques lignes suffisent. Je te recontacte pour en discuter.</p>
+
+        <!--
+          [À COMPLÉTER] Envoi du formulaire :
+          crée un formulaire gratuit sur https://formspree.io, puis remplace
+          TON_ID_FORMSPREE ci-dessous par l'identifiant fourni (ex. xyzabcde).
+          Les messages arriveront directement dans ta boîte mail.
+        -->
+        <form class="form" action="https://formspree.io/f/TON_ID_FORMSPREE" method="POST">
+          <div class="form-2col">
+            <div class="champ">
+              <label for="nom">Nom <span class="vert">*</span></label>
+              <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Ton prénom et ton nom" required>
+            </div>
+            <div class="champ">
+              <label for="email">Email <span class="vert">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="ton@email.fr" required>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="objectif">Ton objectif <span class="vert">*</span></label>
+            <select id="objectif" name="objectif" required>
+              <option value="" disabled selected>Choisis ton objectif</option>
+              <option>Préparation physique (force, endurance, performance)</option>
+              <option>Remise en forme (perte de poids, prise de muscle, tonification)</option>
+              <option>Programme sur mesure</option>
+              <option>Développement mental (confiance, stress, motivation)</option>
+              <option>Suivi &amp; motivation</option>
+              <option>Je ne sais pas encore, j'ai besoin de conseils</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label for="message">Ton message <span class="vert">*</span></label>
+            <textarea id="message" name="message" placeholder="Dis-m'en plus : ton niveau, ce que tu veux changer, ce qui te bloque aujourd'hui…" required></textarea>
+          </div>
+
+          <input type="hidden" name="_subject" value="Nouveau message depuis le site Pierre Coaching">
+
+          <button class="btn" type="submit">Envoyer mon message <svg class="ico"><use href="#i-fleche"/></svg></button>
+          <p class="form-note">Tes informations servent uniquement à te répondre. Elles ne sont jamais partagées.</p>
+        </form>
+      </div>
+
+      <!-- ========== CONTACT DIRECT ========== -->
+      <aside class="contact-direct" aria-label="Me contacter directement">
+        <p class="surtitre">Ou en direct</p>
+
+        <a class="carte" href="tel:+33600000000">
+          <span class="carte-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span><strong>Appelle-moi</strong><small>[À COMPLÉTER] 06 00 00 00 00</small></span>
+        </a>
+
+        <a class="carte" href="https://www.instagram.com/A-COMPLETER/" target="_blank" rel="noopener">
+          <span class="carte-ico"><svg class="ico"><use href="#i-insta"/></svg></span>
+          <span><strong>Écris-moi sur Instagram</strong><small>@[À COMPLÉTER]</small></span>
+        </a>
+
+        <div class="a-completer">
+          <span class="tag-todo">[À COMPLÉTER]</span>
+          <p>Ta zone d'intervention (ville, salle, à domicile, en ligne) et tes disponibilités (ex. du lundi au samedi, 7 h – 21 h).</p>
+        </div>
+
+        <p class="citation-script">Le meilleur moment pour commencer, <span class="vert">c'est maintenant.</span></p>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="slogan">Sois le maître de toi-même<br>tout en restant <span class="vert">le disciple de ta vie</span></p>
+    <div class="footer-contacts">
+      <a href="tel:+33600000000"><svg class="ico"><use href="#i-phone"/></svg>[À COMPLÉTER] 06 00 00 00 00</a>
+      <a href="https://www.instagram.com/A-COMPLETER/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-insta"/></svg>@[À COMPLÉTER]</a>
+      <a href="contact.html"><svg class="ico"><use href="#i-mail"/></svg>Formulaire de contact</a>
+    </div>
+    <nav class="footer-nav" aria-label="Liens du pied de page">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="coaching.html">Coaching</a></li>
+        <li><a href="temoignages.html">Témoignages</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© 2026 Pierre Coaching – Corps &amp; Mental · <span class="script">la détermination transforme l'impossible</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

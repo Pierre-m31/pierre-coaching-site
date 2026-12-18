@@ -1,0 +1,584 @@
+/* =========================================================
+   PIERRE COACHING – CORPS & MENTAL
+   Feuille de style commune (mobile d'abord)
+   Couleurs : noir, vert, blanc uniquement
+   ========================================================= */
+
+:root {
+  --noir: #0B0D0B;
+  --carte: #121512;
+  --vert: #3DD52B;
+  --blanc: #FFFFFF;
+  --bordure: rgba(255, 255, 255, 0.10);
+  --bordure-vert: rgba(61, 213, 43, 0.40);
+  --teinte-vert: rgba(61, 213, 43, 0.08);
+  --texte-doux: rgba(255, 255, 255, 0.72);
+
+  --f-titre: 'Bebas Neue', Impact, sans-serif;
+  --f-texte: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-script: 'Kaushan Script', cursive;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--noir);
+  color: var(--blanc);
+  font-family: var(--f-texte);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1rem; }
+ul { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--f-titre);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  margin: 0;
+}
+h2 { font-size: clamp(2.6rem, 9vw, 4.5rem); }
+h3 { font-size: 1.7rem; letter-spacing: 0.03em; }
+
+:focus-visible { outline: 2px solid var(--vert); outline-offset: 3px; }
+
+.container { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+.vert { color: var(--vert); }
+.script { font-family: var(--f-script); text-transform: none; }
+
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--vert); color: var(--noir); padding: .5rem 1rem; z-index: 100;
+}
+.skip:focus { left: 1rem; }
+
+/* Petits surtitres verts très espacés */
+.surtitre {
+  font-family: var(--f-texte);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--vert);
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  margin: 0 0 0.9rem;
+}
+
+.lead {
+  font-size: 1.35rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+/* Icônes SVG */
+.ico {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  font-family: var(--f-titre);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 0.95rem 1.6rem 0.85rem;
+  background: var(--vert);
+  color: var(--noir);
+  border: 2px solid var(--vert);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.btn:hover { background: transparent; color: var(--vert); }
+.btn .ico { width: 22px; height: 22px; transition: transform .2s; }
+.btn:hover .ico { transform: translateX(4px); }
+.btn-outline { background: transparent; color: var(--blanc); border-color: var(--bordure); }
+.btn-outline:hover { border-color: var(--vert); color: var(--vert); }
+.btn-sm { font-size: 1.2rem; padding: .65rem 1.1rem .55rem; }
+
+/* ---------- Zones à compléter ---------- */
+.a-completer {
+  border: 2px dashed var(--vert);
+  background: var(--teinte-vert);
+  padding: 1.2rem 1.3rem;
+  margin: 0 0 1.2rem;
+}
+.a-completer p:last-child { margin-bottom: 0; }
+.tag-todo {
+  display: inline-block;
+  background: var(--vert);
+  color: var(--noir);
+  font-family: var(--f-titre);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: .3rem .55rem .2rem;
+  margin-bottom: .6rem;
+}
+
+/* =========================================================
+   EN-TÊTE / MENU
+   ========================================================= */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 13, 11, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--bordure);
+}
+.header-inner {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  min-height: 72px;
+}
+.logo { display: flex; align-items: center; gap: .65rem; text-decoration: none; min-width: 0; }
+.logo-badge {
+  flex: none;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blanc) url("../images/logo-pierre-coaching.webp") 50% 22% / 195% no-repeat;
+  border: 2px solid var(--vert);
+}
+.logo-texte { display: flex; flex-direction: column; line-height: 1; }
+.logo-nom { font-family: var(--f-titre); font-size: 1.45rem; letter-spacing: .04em; }
+.logo-sous {
+  font-weight: 700; font-size: .7rem; letter-spacing: .3em;
+  text-transform: uppercase; color: var(--vert); margin-top: .15rem;
+}
+
+.menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.menu {
+  display: none;
+  position: absolute; top: 100%; left: -1.25rem; right: -1.25rem;
+  background: var(--noir);
+  border-bottom: 2px solid var(--vert);
+  padding: .5rem 1.25rem 1.25rem;
+}
+.menu-toggle:checked ~ .menu { display: block; }
+.menu ul { list-style: none; padding: 0; }
+.menu a {
+  display: block;
+  font-family: var(--f-titre);
+  font-size: 1.9rem;
+  letter-spacing: .04em;
+  text-decoration: none;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+.menu a:hover, .menu a[aria-current="page"] { color: var(--vert); }
+
+.header-actions { display: flex; align-items: center; gap: .45rem; }
+.icon-link {
+  display: grid; place-items: center;
+  width: 42px; height: 42px;
+  border: 1px solid var(--bordure);
+  color: var(--vert);
+  transition: border-color .2s, background .2s;
+}
+.icon-link:hover { border-color: var(--vert); background: var(--teinte-vert); }
+.icon-link .ico { width: 20px; height: 20px; }
+.header-cta { display: none; }
+
+.burger {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; cursor: pointer;
+  border: 1px solid var(--bordure);
+}
+.burger span, .burger span::before, .burger span::after {
+  display: block; width: 20px; height: 2px; background: var(--blanc);
+  position: relative; transition: transform .2s, background .2s;
+}
+.burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+.burger span::before { top: -6px; }
+.burger span::after { top: 6px; }
+.menu-toggle:checked ~ .header-actions .burger span { background: transparent; }
+.menu-toggle:checked ~ .header-actions .burger span::before { transform: translateY(6px) rotate(45deg); }
+.menu-toggle:checked ~ .header-actions .burger span::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 380px) {
+  .logo-texte { display: none; }
+}
+@media (min-width: 560px) {
+  .header-cta { display: inline-flex; }
+}
+@media (min-width: 1000px) {
+  .menu {
+    display: block; position: static; background: none; border: 0; padding: 0;
+    margin-left: auto;
+  }
+  .menu ul { display: flex; gap: 1.4rem; }
+  .menu a, .logo-nom, .header-cta { white-space: nowrap; }
+  .menu a {
+    font-family: var(--f-texte); font-weight: 600; font-size: 1.05rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    border: 0; padding: .3rem 0; position: relative;
+  }
+  .menu a[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 2px; background: var(--vert);
+  }
+  .burger { display: none; }
+  .header-actions { margin-left: 1rem; }
+}
+
+/* =========================================================
+   SECTIONS GÉNÉRIQUES
+   ========================================================= */
+.section { padding: 4.5rem 0; }
+.section-sombre { background: var(--carte); border-block: 1px solid var(--bordure); }
+.section-head { text-align: center; max-width: 760px; margin: 0 auto 2.75rem; }
+.section-head h2 { margin-bottom: 1rem; }
+.section-head p { color: var(--texte-doux); }
+.section-head .surtitre { color: var(--vert); }
+.centre { text-align: center; }
+.mt { margin-top: 2.5rem; }
+
+/* Grilles de cartes */
+.grille { display: grid; gap: 1rem; }
+@media (min-width: 620px) { .grille-2, .grille-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .grille-3 { grid-template-columns: repeat(3, 1fr); } }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  padding: 1.6rem 1.5rem;
+  transition: border-color .25s, transform .25s;
+}
+.carte:hover { border-color: var(--bordure-vert); transform: translateY(-3px); }
+.carte h3 { margin: 1rem 0 .45rem; }
+.carte p { color: var(--texte-doux); margin: 0; line-height: 1.4; }
+
+.carte-ico {
+  display: grid; place-items: center;
+  width: 54px; height: 54px;
+  color: var(--vert);
+  background: var(--teinte-vert);
+  border: 1px solid var(--bordure-vert);
+}
+.carte-ico .ico { width: 28px; height: 28px; }
+
+/* Carte d'appel à l'action verte (comme sur le flyer) */
+.carte-cta {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+  background: var(--vert); color: var(--noir);
+  border-color: var(--vert);
+  text-decoration: none;
+}
+.carte-cta .surtitre { color: var(--noir); letter-spacing: .2em; margin: 0; }
+.carte-cta strong {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  font-family: var(--f-titre); font-weight: 400; font-size: 2.6rem; line-height: 1;
+}
+.carte-cta .ico { width: 30px; height: 30px; transition: transform .2s; }
+.carte-cta:hover .ico { transform: translateX(6px); }
+
+/* =========================================================
+   ACCUEIL – HÉRO
+   ========================================================= */
+.hero {
+  position: relative;
+  padding: 2.5rem 0 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  grid-template-areas: "top" "photo" "coach" "valeurs";
+}
+.hero-top { grid-area: top; }
+.hero-top .surtitre { margin: 0; line-height: 1.9; }
+.hero-top .surtitre span { display: block; color: var(--blanc); }
+
+.hero-photo {
+  grid-area: photo;
+  width: min(78vw, 400px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--vert);
+  padding: 12px;
+  background: radial-gradient(circle, rgba(61, 213, 43, .16), rgba(61, 213, 43, .03) 70%);
+  box-shadow: 0 0 80px rgba(61, 213, 43, .18);
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.coach-script {
+  grid-area: coach;
+  font-family: var(--f-script);
+  font-size: 2.6rem;
+  line-height: 1;
+  margin: 0;
+  transform: rotate(-6deg);
+}
+
+.valeurs-liste {
+  grid-area: valeurs;
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: .4rem 1rem;
+}
+.valeurs-liste li {
+  font-family: var(--f-titre);
+  font-size: 1.9rem;
+  line-height: 1;
+  display: flex; align-items: center; gap: 1rem;
+}
+.valeurs-liste li + li::before {
+  content: ""; width: 24px; height: 3px; background: var(--vert);
+}
+
+.hero-titre { margin-top: 2.5rem; }
+.hero-titre .surtitre { letter-spacing: .55em; }
+.hero-titre h1 { font-size: clamp(4.2rem, 19vw, 10.5rem); line-height: .9; }
+.hero-titre .lead { margin: 1.1rem auto 2rem; max-width: 620px; font-weight: 600; color: var(--blanc); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+
+@media (min-width: 900px) {
+  .hero { padding-top: 3.5rem; }
+  .hero-grid {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas:
+      "valeurs photo top"
+      "valeurs photo coach";
+    align-items: center;
+    gap: 2rem 3rem;
+  }
+  .hero-top { justify-self: end; align-self: start; text-align: right; }
+  .coach-script { justify-self: end; font-size: 3.6rem; align-self: start; }
+  .valeurs-liste {
+    justify-self: start; flex-direction: column; align-items: flex-start; gap: 1.1rem;
+  }
+  .valeurs-liste li { flex-direction: column; align-items: flex-start; font-size: 2.5rem; text-align: left; }
+  .valeurs-liste li + li::before { width: 40px; }
+  .hero-photo { width: 440px; }
+}
+
+/* ---------- Valeurs (cartes) ---------- */
+.valeur-num {
+  font-family: var(--f-titre);
+  font-size: 3.2rem; line-height: 1;
+  color: var(--vert);
+}
+
+/* ---------- Bloc « débutants » ---------- */
+.split { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) {
+  .split { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .split-inverse > :first-child { order: 2; }
+}
+.split h2 { margin-bottom: 1.2rem; }
+.split p { color: var(--texte-doux); }
+
+.liste-check { list-style: none; padding: 0; margin: 1.2rem 0 1.8rem; }
+.liste-check li { position: relative; padding-left: 2rem; margin-bottom: .55rem; }
+.liste-check li::before {
+  content: ""; position: absolute; left: 0; top: .45em;
+  width: 14px; height: 8px;
+  border-left: 3px solid var(--vert); border-bottom: 3px solid var(--vert);
+  transform: rotate(-45deg);
+}
+
+.citation-script {
+  font-family: var(--f-script);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.photo-cadre { position: relative; max-width: 460px; margin-inline: auto; }
+.photo-cadre img {
+  position: relative; z-index: 1;
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
+  border: 1px solid var(--bordure);
+}
+.photo-cadre::after {
+  content: ""; position: absolute; inset: 18px -18px -18px 18px;
+  border: 2px solid var(--vert);
+}
+
+/* =========================================================
+   PAGES INTÉRIEURES – EN-TÊTE DE PAGE
+   ========================================================= */
+.page-hero {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  border-bottom: 1px solid var(--bordure);
+  background: radial-gradient(ellipse at 50% 0%, rgba(61, 213, 43, .12), transparent 65%);
+}
+.page-hero h1 { font-size: clamp(3.6rem, 14vw, 7.5rem); line-height: .9; }
+.page-hero .lead { max-width: 640px; margin: 1.2rem auto 0; }
+
+/* ---------- Étapes ---------- */
+.etapes { list-style: none; padding: 0; counter-reset: etape; }
+.etapes li { counter-increment: etape; }
+.etapes li::before {
+  content: "0" counter(etape);
+  display: block;
+  font-family: var(--f-titre);
+  font-size: 3rem; line-height: 1; color: var(--vert);
+}
+
+/* ---------- Service détaillé ---------- */
+.service .liste-check { margin: 1rem 0 0; font-size: 1.1rem; }
+.service .liste-check li { color: var(--texte-doux); }
+
+/* ---------- Diplômes ---------- */
+.diplome { display: flex; gap: 1rem; align-items: flex-start; }
+.diplome h3 { margin: 0 0 .3rem; font-size: 1.5rem; }
+
+/* ---------- Témoignages ---------- */
+.temoignage { display: flex; flex-direction: column; gap: 1rem; }
+.temoignage .ico-guillemet { width: 36px; height: 36px; color: var(--vert); }
+.temoignage blockquote { margin: 0; font-size: 1.25rem; font-style: italic; font-weight: 500; }
+.temoignage footer { margin-top: auto; border-top: 1px solid var(--bordure); padding-top: 1rem; }
+.temoignage .prenom { font-family: var(--f-titre); font-size: 1.8rem; line-height: 1; }
+.temoignage .meta { color: var(--texte-doux); font-size: 1.05rem; margin: .3rem 0 .6rem; }
+.resultat {
+  display: inline-block;
+  border: 1px solid var(--vert);
+  color: var(--vert);
+  font-weight: 700; font-size: .95rem;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: .25rem .7rem;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+.contact-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 960px) { .contact-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }
+
+.form { display: grid; gap: 1.2rem; }
+.form-2col { display: grid; gap: 1.2rem; }
+@media (min-width: 620px) { .form-2col { grid-template-columns: 1fr 1fr; } }
+.champ { display: grid; gap: .4rem; }
+.champ label {
+  font-weight: 700; font-size: .95rem;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+.champ label .vert { letter-spacing: 0; }
+.champ input, .champ select, .champ textarea {
+  width: 100%;
+  font: inherit; font-size: 1.15rem;
+  color: var(--blanc);
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 0;
+  padding: .85rem 1rem;
+  transition: border-color .2s;
+  appearance: none;
+}
+.champ select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--vert) 50%), linear-gradient(135deg, var(--vert) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%;
+  background-size: 6px 6px; background-repeat: no-repeat;
+  padding-right: 2.8rem;
+}
+.champ select option { background: var(--noir); color: var(--blanc); }
+.champ textarea { min-height: 160px; resize: vertical; }
+.champ input::placeholder, .champ textarea::placeholder { color: rgba(255, 255, 255, .4); }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: none; border-color: var(--vert); }
+.form .btn { width: 100%; }
+@media (min-width: 620px) { .form .btn { width: auto; justify-self: start; } }
+.form-note { font-size: 1rem; color: var(--texte-doux); margin: 0; }
+
+.contact-direct { display: grid; gap: 1rem; align-content: start; }
+.contact-direct a {
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none;
+}
+.contact-direct a strong { display: block; font-family: var(--f-titre); font-weight: 400; font-size: 1.7rem; line-height: 1; }
+.contact-direct a small { color: var(--texte-doux); font-size: 1.05rem; }
+
+/* =========================================================
+   BANDEAU CONTACT (toutes les pages)
+   ========================================================= */
+.cta-band {
+  padding: 4.5rem 0;
+  text-align: center;
+  border-top: 1px solid var(--bordure);
+  background: radial-gradient(ellipse at 50% 100%, rgba(61, 213, 43, .14), transparent 65%);
+}
+.cta-band h2 { font-size: clamp(2.4rem, 8vw, 4.2rem); margin-bottom: 2.5rem; }
+.contact-trio { display: grid; gap: 1rem; text-align: left; }
+@media (min-width: 860px) { .contact-trio { grid-template-columns: repeat(3, 1fr); } }
+.trio-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+.trio-item:hover { border-color: var(--vert); transform: translateY(-3px); }
+.trio-item .ico { width: 30px; height: 30px; color: var(--vert); }
+.trio-item strong { display: block; font-family: var(--f-titre); font-weight: 400; font-size: 1.6rem; line-height: 1.05; }
+.trio-item small { color: var(--texte-doux); font-size: 1rem; }
+.trio-main { background: var(--vert); border-color: var(--vert); color: var(--noir); }
+.trio-main .ico, .trio-main small { color: var(--noir); }
+
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.site-footer {
+  border-top: 2px solid var(--vert);
+  padding: 3.5rem 0 1.8rem;
+  text-align: center;
+}
+.slogan {
+  font-family: var(--f-script);
+  font-size: clamp(1.7rem, 5.5vw, 2.7rem);
+  line-height: 1.35;
+  margin: 0 0 2.5rem;
+}
+.slogan::after {
+  content: ""; display: block;
+  width: 180px; height: 3px; background: var(--vert);
+  margin: 1rem auto 0; border-radius: 2px;
+}
+.footer-contacts {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2.2rem;
+  margin-bottom: 2rem;
+}
+.footer-contacts a {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--f-titre); font-size: 1.45rem; letter-spacing: .04em;
+  text-decoration: none;
+}
+.footer-contacts a:hover { color: var(--vert); }
+.footer-contacts .ico { color: var(--vert); }
+.footer-nav ul {
+  list-style: none; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.5rem;
+}
+.footer-nav a {
+  text-decoration: none; text-transform: uppercase;
+  letter-spacing: .15em; font-size: .95rem; font-weight: 600; color: var(--texte-doux);
+}
+.footer-nav a:hover { color: var(--vert); }
+.copyright {
+  margin: 2rem 0 0; padding-top: 1.5rem;
+  border-top: 1px solid var(--bordure);
+  font-size: .95rem; color: var(--texte-doux);
+}
+.copyright .script { color: var(--vert); }
+
+/* Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
